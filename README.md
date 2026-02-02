@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+MiniShop er en lille, moderne webshop bygget i **Next.js**, hvor fokus har været på at lave et **overskueligt og realistisk webshop-flow** – uden at det bliver tungt eller overkompliceret.
+Projektet er lavet med tanke på, hvordan rigtige webshops fungerer, og hvordan brugeren nemt og intuitivt kan finde produkter, læse mere om dem og lægge dem i kurven.
 
-## Getting Started
+---
 
-First, run the development server:
+**Links:**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+* **Live website (Vercel):** https://minishop-inky.vercel.app/
+---
+### Teknologier
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Projektet er bygget med:
+* **Next.js (App Router)** – til routing, server components og dynamisk navigation
+* **React** – til opbygning af UI og komponenter
+* **Zustand** – bruges til kurven, så produkter gemmes på tværs af sider
+* **DummyJSON API** – leverer alle produktdata
+* **CSS** – custom styling uden frameworks for mere kontrol
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Valget af teknologier er bevidst holdt simpelt og moderne, så projektet er nemt at forstå og potentielt arbejde videre med.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Hvad kan webshoppen?
 
-To learn more about Next.js, take a look at the following resources:
+### Forside
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Forsiden er tænkt som en klassisk webshop-forside med:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+* en hero
+* tydelige call-to-actions
+* et udvalg af populære produkter
 
-## Deploy on Vercel
+Formålet er hurtigt at give brugeren lyst til at gå på opdagelse i shoppen og få et hurtigt overblik over sidens intention.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Produktside
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Produktsiden viser produkter hentet fra DummyJSON og giver mulighed at:
+
+* filtrere på kategorier
+* søge efter specifikke produkter
+* lægge produkter i kurven
+
+Filter og søgning styres via URL-parametre, så siden kan genindlæses eller deles uden at miste valget.
+
+### Produktdetaljer
+
+Hvert produkt har sin egen side (`/products/[id]`), hvor brugeren kan:
+
+* se større produktbillede
+* læse beskrivelse
+* se pris, rating og lagerstatus
+* lægge produktet i kurven
+
+### Kurv / Checkout
+
+Kurven samler de produkter som brugeren har valgt, og giver mulighed at:
+
+* ændre antal
+* fjerne produkter
+* se den samlede pris
+
+Checkout-flowet er simpelt og overskueligt, og viser hvordan en ordre kunne fungere i en rigtig webshop.
+
+---
+
+## Design & UX
+
+Designet er holdt **lyst, roligt og minimalistisk**, inspireret af moderne webshops:
+
+* afdæmpede farver
+* masser af luft og spacing
+* tydelig typografi
+* klare knapper og handlinger
+
+Fokus har været på, at siden skal være nem at bruge – også uden forklaring.
+
+---
+
+## API
+
+Produktdata hentes fra **DummyJSON**:
+
+* `https://dummyjson.com/products`
+* `https://dummyjson.com/products/:id`
+* `https://dummyjson.com/products/categories`
+* `https://dummyjson.com/products/search?q=...`
+
+API’et bruges både til produktoversigt, filtrering, søgning og produktsider.
+
+---
+
+Mie Michella Frederiksen
